@@ -102,7 +102,7 @@ This skill handles read operations, notifications, and group management. For mes
 
 ## API Reference
 
-See [references/urbit-api.md](references/urbit-api.md) for Urbit HTTP API details.
+See [references/urbit-api.md](references/urbit-api.md) for Urbit HTTP API details. See [references/notes-api-proposal.md](references/notes-api-proposal.md) for proposed `%notes` API improvements for agent clients.
 
 ## License
 
