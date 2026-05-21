@@ -8,6 +8,7 @@ A [Moltbot](https://github.com/moltbot/moltbot) skill for interacting with Tlon/
 - **Activity**: View mentions, replies, and unread notifications
 - **Contacts**: List, get, and update contact profiles
 - **Channels**: List channels and groups you have access to
+- **Notes**: Read and write `%notes` notebooks via v0 flag-based API or legacy numeric API
 
 ## Installation
 
@@ -83,6 +84,28 @@ npx ts-node scripts/contacts.ts update-profile --nickname "My Name" --bio "About
 npx ts-node scripts/contacts.ts update-profile --avatar "https://example.com/avatar.png"
 ```
 
+
+### Notes
+
+The notes client is dry-run-first for write operations. It supports current `arthyn/notes` v0 flag-based notebooks and legacy numeric `%notes` notebooks.
+
+```bash
+# List notebooks
+node scripts/notes-client.js list-notebooks
+
+# List folders/notes for a notebook by flag, title, or id
+node scripts/notes-client.js list-folders '~your-ship/wiki-5'
+node scripts/notes-client.js list-notes '~your-ship/wiki-5'
+
+# Dry-run a note create; add --apply to write live %notes
+node scripts/notes-client.js create-note '~your-ship/wiki-5' 6 "Title" ./body.md
+node scripts/notes-client.js create-note '~your-ship/wiki-5' 6 "Title" ./body.md --apply
+
+# Move/update existing notes while preserving IDs
+node scripts/notes-client.js move-note '~your-ship/wiki-5' 14 158 --apply
+node scripts/notes-client.js update-note '~your-ship/wiki-5' 14 0 ./body.md --apply
+```
+
 ### Channels
 
 ```bash
@@ -102,7 +125,7 @@ This skill handles read operations, notifications, and group management. For mes
 
 ## API Reference
 
-See [references/urbit-api.md](references/urbit-api.md) for Urbit HTTP API details.
+See [references/urbit-api.md](references/urbit-api.md) for Urbit HTTP API details. `%notes` actions use authenticated scries and `%notes-action` Eyre pokes; run `node scripts/notes-client.js --help` for the exact action shapes.
 
 ## License
 

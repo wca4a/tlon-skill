@@ -1,11 +1,11 @@
 ---
 name: tlon
-description: Interact with Tlon/Urbit beyond the channel plugin. Use for contacts (get/update profiles, nicknames, avatars), listing channels/groups, fetching message history, posting to channels, sending DMs, and ship lookups. Complements the Tlon channel - use this skill for read operations, profile management, and direct API access.
+description: Interact with Tlon/Urbit beyond the channel plugin. Use for contacts (get/update profiles, nicknames, avatars), listing channels/groups, fetching message history, posting to channels, sending DMs, `%notes` notebook reads/writes, and ship lookups. Complements the Tlon channel - use this skill for read operations, profile management, and direct API access.
 ---
 
 # Tlon Skill
 
-Provides direct Urbit API access beyond what the Tlon channel plugin offers.
+Provides direct Urbit API access beyond what the Tlon channel plugin offers, including `%notes` notebook operations.
 
 ## Setup
 
@@ -123,6 +123,30 @@ npx ts-node scripts/contacts.ts update-profile --nickname "My Name" --bio "About
 ```bash
 npx ts-node scripts/contacts.ts update-profile --avatar "https://example.com/avatar.png"
 ```
+
+### Notes / Notebooks
+
+Use `scripts/notes-client.js` for `%notes` operations. Writes are dry-run by default; add `--apply` only after checking the emitted JSON.
+
+```bash
+# List visible notebooks
+node scripts/notes-client.js list-notebooks
+
+# List folders or notes by notebook flag/title/id
+node scripts/notes-client.js list-folders '~sampel-palnet/wiki-5'
+node scripts/notes-client.js list-notes '~sampel-palnet/wiki-5'
+
+# Create a folder under root folder id 6 (dry-run first)
+node scripts/notes-client.js create-folder '~sampel-palnet/wiki-5' 6 "Topic"
+node scripts/notes-client.js create-folder '~sampel-palnet/wiki-5' 6 "Topic" --apply
+
+# Create/update/move notes
+node scripts/notes-client.js create-note '~sampel-palnet/wiki-5' 6 "Title" ./body.md --apply
+node scripts/notes-client.js update-note '~sampel-palnet/wiki-5' 14 0 ./body.md --apply
+node scripts/notes-client.js move-note '~sampel-palnet/wiki-5' 14 158 --apply
+```
+
+The client supports current `arthyn/notes` v0 flag refs like `~ship/wiki-5` plus legacy numeric notebook refs. For v0 folders, use the root folder id as `parent`; null-parent folders may not show under `/` in the UI.
 
 ### Channels
 

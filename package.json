@@ -5,7 +5,8 @@
   "type": "commonjs",
   "scripts": {
     "contacts": "npx ts-node scripts/contacts.ts",
-    "channels": "npx ts-node scripts/channels.ts"
+    "channels": "npx ts-node scripts/channels.ts",
+    "notes": "node scripts/notes-client.js"
   },
   "dependencies": {
     "@urbit/aura": "^3.0.0",
